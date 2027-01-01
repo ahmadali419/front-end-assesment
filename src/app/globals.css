@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --background: #e9eff0;
+  --foreground: #10292e;
+  --card: #ffffff;
+  --card-foreground: #10292e;
+  --popover: #ffffff;
+  --popover-foreground: #10292e;
+  --primary: #0e4a56;
+  --primary-foreground: #ffffff;
+  --secondary: #dbe6e8;
+  --secondary-foreground: #10292e;
+  --muted: #e3eaec;
+  --muted-foreground: #4b6267;
+  --accent: #d8e8eb;
+  --accent-foreground: #10292e;
+  --destructive: #b3261e;
+  --border: #c9d5d8;
+  --input: #83989d;
+  --ring: #1c7f93;
+
+  --pending: #8a4b00;
+  --accepted: #0e4a56;
+  --completed: #14693f;
+  --cancelled: #5a5f6b;
+}
+
+@theme inline {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-pending: var(--pending);
+  --color-accepted: var(--accepted);
+  --color-completed: var(--completed);
+  --color-cancelled: var(--cancelled);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility panel {
+  @apply rounded-xl border bg-card shadow-sm;
+}
+@utility panel-plain {
+  @apply rounded-lg border bg-card;
+}
+@utility panel-header {
+  @apply flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-secondary/45 via-card to-card p-4 sm:p-5;
+}
+@utility panel-title {
+  @apply text-lg font-semibold tracking-tight;
+}
+@utility panel-description {
+  @apply mt-1 text-sm text-muted-foreground;
+}
+@utility page-banner {
+  @apply bg-gradient-to-r from-primary/20 via-primary/8 to-card px-5 py-5 sm:px-7 sm:py-6;
+}
+@utility eyebrow {
+  @apply mb-2 text-xs font-semibold tracking-[0.16em] text-muted-foreground uppercase;
+}
+@utility form-error {
+  @apply text-sm font-medium text-destructive;
+}
+@utility focus-ring {
+  @apply outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50;
+}
+@utility rise-in {
+  @apply motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-2 motion-safe:duration-500;
+}
+
+.leaflet-container {
+  font-family: inherit;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 47px, var(--border) 47px 48px),
+    repeating-linear-gradient(90deg, transparent 0 47px, var(--border) 47px 48px),
+    var(--muted);
+}
+.leaflet-tile-pane {
+  filter: saturate(0.35) brightness(1.04);
+}
+.leaflet-marker-icon.map-pin {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.map-pin:focus-visible {
+  outline: 3px solid var(--ring);
+}
+.map-pin span {
+  width: 18px;
+  height: 18px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--pin);
+  box-shadow: 0 0 0 1.5px var(--pin);
+}
+.map-pin [data-tone="available"],
+.map-pin [data-tone="pickup"] {
+  --pin: var(--completed);
+}
+.map-pin [data-tone="busy"],
+.map-pin [data-tone="destination"] {
+  --pin: var(--accepted);
+}
+.map-pin [data-tone="offline"] {
+  --pin: var(--cancelled);
+}
+.map-pin [data-tone="busy"],
+.map-pin [data-tone="destination"] {
+  border-radius: 4px;
+}
+.map-pin [data-stale="true"] {
+  background: #fff;
+  box-shadow: none;
+  border: 3px dashed var(--pin);
+}
+.map-pin [data-selected="true"] {
+  width: 26px;
+  height: 26px;
+}

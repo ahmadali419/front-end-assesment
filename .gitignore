@@ -1,0 +1,19 @@
+node_modules/
+.next/
+out/
+build/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+# Assessment brief: not part of the submission
+*.docx
+# Stray nested clone and project archive
+/front-end-assesment/
+/front-end-assesment.zip
